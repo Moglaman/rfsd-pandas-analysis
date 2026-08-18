@@ -44,19 +44,3 @@ jupyter notebook analysis.ipynb
 ```bash
 python extract_sample.py
 ```
-
-Для повторного запуска всех ячеек из командной строки:
-
-```bash
-jupyter nbconvert --to notebook --execute analysis.ipynb --inplace
-```
-
-## Замечание о выборке
-
-Это учебная выборка, а не оценка всей генеральной совокупности RFSD. Случайно выбираются группы строк Parquet, после чего из подходящих наблюдений выбираются 1000 строк с фиксированным `random_state=42`.
-
-## Источники
-
-- [RFSD на GitHub](https://github.com/irlcode/RFSD)
-- [RFSD на Hugging Face](https://huggingface.co/datasets/irlspbru/RFSD)
-- Bondarkov, S., Ledenev, V., Skougarevskiy, D. (2025). *Russian Financial Statements Database*. Scientific Data. DOI: [10.1038/s41597-025-05150-1](https://doi.org/10.1038/s41597-025-05150-1)

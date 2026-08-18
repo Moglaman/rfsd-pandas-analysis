@@ -1,9 +1,6 @@
 # Анализ Russian Financial Statements Database (RFSD)
 
 Учебная работа для промежуточной аттестации № 2 по анализу данных.
-
-Репозиторий работы: [github.com/Moglaman/rfsd-pandas-analysis](https://github.com/Moglaman/rfsd-pandas-analysis)
-
 ## Что сделано
 
 - источник данных — [RFSD](https://github.com/irlcode/RFSD), финансовая отчётность российских организаций;

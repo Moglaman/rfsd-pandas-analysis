@@ -56,7 +56,6 @@ RENAME_COLUMNS = {
 def main() -> None:
     rng = np.random.default_rng(42)
 
-    # fsspec и PyArrow запрашивают только метаданные и нужные куски Parquet-файла.
     with fsspec.open(DATA_URL, "rb", block_size=5 * 1024 * 1024) as remote_file:
         parquet = pq.ParquetFile(remote_file)
         row_groups = rng.choice(parquet.num_row_groups, size=12, replace=False)

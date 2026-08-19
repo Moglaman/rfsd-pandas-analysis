@@ -47,7 +47,6 @@ pd.set_option("display.float_format", lambda value: f"{value:,.2f}")
 
 DATA_PATH = Path("data/rfsd_2023_sample_1000x20.csv")
 
-# Если локальной выборки нет, создаём её выборочным чтением удалённого Parquet.
 if not DATA_PATH.exists():
     from extract_sample import main
     main()
@@ -58,11 +57,11 @@ assert df.shape == (1000, 20), "Ожидалась таблица размеро
 print(f"Размер датасета: {df.shape[0]} строк x {df.shape[1]} колонок")"""
     ),
     nbf.v4.new_code_cell(
-        """# Первые пять строк
+        """
 df.head()"""
     ),
     nbf.v4.new_code_cell(
-        """# Типы данных и доля пропусков
+        """
 quality = pd.DataFrame({
     "тип": df.dtypes.astype(str),
     "пропусков": df.isna().sum(),
@@ -122,7 +121,7 @@ plt.tight_layout()
 plt.show()"""
     ),
     nbf.v4.new_code_cell(
-        """# Число выбросов по правилу 1.5 * IQR
+        """
 outlier_rows = []
 
 for column, title in hist_columns.items():
@@ -186,7 +185,7 @@ plt.tight_layout()
 plt.show()"""
     ),
     nbf.v4.new_code_cell(
-        """# Пары с высокой корреляцией: |r| >= 0.80
+        """
 strong_pairs = []
 
 for i, first in enumerate(corr.columns):
@@ -205,7 +204,7 @@ strong_corr = strong_corr.sort_values("модуль корреляции", ascen
 strong_corr.head(15)"""
     ),
     nbf.v4.new_code_cell(
-        """# Проверим три главные связи также ранговой корреляцией Спирмена
+        """
 pairs_to_check = [
     ("B_assets", "B_liab"),
     ("PL_revenue", "PL_cost_of_sales"),
@@ -235,7 +234,6 @@ pd.DataFrame(comparison).set_index("пара")"""
     nbf.v4.new_code_cell(
         """fig, axes = plt.subplots(1, 2, figsize=(16, 6))
 
-# Для логарифмических осей оставляем положительные значения.
 balance_plot = df[(df["B_assets"] > 0) & (df["B_liab"] > 0)]
 sns.scatterplot(
     data=balance_plot,
@@ -251,7 +249,6 @@ axes[0].set_title("Активы и пассивы")
 axes[0].set_xlabel("Активы")
 axes[0].set_ylabel("Пассивы")
 
-# Себестоимость в RFSD отрицательная, поэтому на графике берём её модуль.
 revenue_cost_plot = df[(df["PL_revenue"] > 0) & (df["PL_cost_of_sales"] < 0)].copy()
 revenue_cost_plot["cost_abs"] = -revenue_cost_plot["PL_cost_of_sales"]
 sns.scatterplot(
